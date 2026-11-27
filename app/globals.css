@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #060912;
+  --panel: rgba(14, 20, 36, 0.72);
+  --border: rgba(255, 255, 255, 0.14);
+  --orange: #FF7A1A;
+  --orange-soft: #FFB067;
+  --blue: #2E6BFF;
+  --cyan: #3CC8FF;
+  
+  --card-bg: #F7F8FC;
+  --card-text: #0E1424;
+  --card-border: #E3E6EF;
+  
+  --success: #22C55E;
+  --danger: #DC2626;
+  --muted: #9FB0D6;
+  
+  --gradient-sig: linear-gradient(90deg, #FF7A1A, #FFB067 35%, #3CC8FF);
+}
+
+body {
+  background-color: var(--bg);
+  color: #F7F8FC;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Typography Helpers */
+.font-wordmark {
+  font-family: var(--font-unbounded), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.font-space {
+  font-family: var(--font-space), sans-serif;
+}
+
+.font-mono-hud {
+  font-family: var(--font-jetbrains), monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Glass Panels */
+.glass-panel {
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Light Screen Card */
+.screen-card {
+  background: var(--card-bg);
+  color: var(--card-text);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35), 0 0 30px rgba(46, 107, 255, 0.08);
+}
+
+/* Gradients */
+.text-gradient-sig {
+  background: linear-gradient(90deg, #FF7A1A, #FFB067 35%, #3CC8FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-sig {
+  background: linear-gradient(90deg, #FF7A1A, #FFB067 35%, #3CC8FF);
+}
+
+/* Grid Floor 3D */
+.perspective-grid-floor {
+  position: absolute;
+  bottom: 0;
+  left: -20%;
+  right: -20%;
+  height: 50%;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(to right, rgba(255, 122, 26, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(60, 200, 255, 0.18) 1px, transparent 1px);
+  background-size: 50px 50px;
+  transform: perspective(700px) rotateX(72deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0) 90%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0) 90%);
+  animation: scroll-grid 18s linear infinite;
+}
+
+@keyframes scroll-grid {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 500px;
+  }
+}
+
+/* Drifting Radial Glows */
+@keyframes drift-glow-orange {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-40px, 30px) scale(1.1);
+  }
+}
+
+@keyframes drift-glow-blue {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -40px) scale(1.08);
+  }
+}
+
+.glow-orange-drift {
+  animation: drift-glow-orange 14s ease-in-out infinite;
+}
+
+.glow-blue-drift {
+  animation: drift-glow-blue 16s ease-in-out infinite;
+}
+
+/* Floating particles */
+@keyframes particle-float {
+  0% {
+    transform: translateY(105vh) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-5vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Animations for Ultron Core */
+@keyframes spin-cw-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-ccw-fast {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes core-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes shockwave-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-spin-cw-slow {
+  animation: spin-cw-slow 24s linear infinite;
+  transform-origin: center center;
+}
+
+.animate-spin-cw-medium {
+  animation: spin-cw-slow 12s linear infinite;
+  transform-origin: center center;
+}
+
+.animate-spin-ccw-fast {
+  animation: spin-ccw-fast 8s linear infinite;
+  transform-origin: center center;
+}
+
+.animate-spin-ccw-faster {
+  animation: spin-ccw-fast 4s linear infinite;
+  transform-origin: center center;
+}
+
+.animate-core-breathe {
+  animation: core-breathe 3.5s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-shockwave {
+  animation: shockwave-pulse 1.8s ease-out infinite;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspective-grid-floor,
+  .glow-orange-drift,
+  .glow-blue-drift,
+  .animate-spin-cw-slow,
+  .animate-spin-cw-medium,
+  .animate-spin-ccw-fast,
+  .animate-spin-ccw-faster,
+  .animate-core-breathe,
+  .animate-shockwave {
+    animation: none !important;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 9, 18, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 122, 26, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 122, 26, 0.6);
+}
